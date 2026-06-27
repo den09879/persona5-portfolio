@@ -1,0 +1,138 @@
+/* ===== EXISTING RULES (unchanged) ===== */
+body {
+  background: #0d0d0d;
+  overflow: hidden;
+  font-family: 'Persona5Main';
+}
+
+/* ... (video/layout rules stay the same) ... */
+.site-content-layer {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+}
+
+#menu-screen {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+/* ===== BGM PANEL — RESPONSIVE ===== */
+.bgm-panel {
+  position: fixed;
+  /* Scale inset with viewport so it doesn't crowd small screens */
+  left: clamp(10px, 3vw, 20px);
+  bottom: clamp(10px, 3vw, 20px);
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: rgba(13,13,13,0.82);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  /* Reduce padding on small screens */
+  padding: clamp(5px, 1.5vw, 8px) clamp(6px, 2vw, 10px);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  backdrop-filter: blur(2px);
+  transition: gap 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bgm-panel:hover,
+.bgm-panel:focus-within {
+  gap: 10px;
+}
+
+.bgm-toggle {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  background: rgba(13,13,13,0.86);
+  color: #ffffff;
+  /* Smaller padding on mobile, don't let it go too small */
+  padding: clamp(6px, 1.5vw, 8px) clamp(8px, 2vw, 10px);
+  min-width: clamp(60px, 15vw, 84px); /* shrinks on small screens */
+  font-size: clamp(11px, 2.5vw, 13px);
+  letter-spacing: 1.2px;
+  font-weight: 300;
+  cursor: pointer;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
+  /* Prevents tiny tap targets on mobile */
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.bgm-toggle:hover {
+  transform: translateY(-1px);
+}
+
+.bgm-toggle.on {
+  background: rgba(217,35,35,0.94);
+  color: #ffffff;
+}
+
+.bgm-slider {
+  width: 100%;
+  accent-color: #d92323;
+  cursor: pointer;
+}
+
+.bgm-slider-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(255,255,255,0.4);
+  background: rgba(13,13,13,0.8);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+
+  max-width: 0;
+  padding: 0;
+  border-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bgm-panel:hover .bgm-slider-wrap,
+.bgm-panel:focus-within .bgm-slider-wrap {
+  /* Clamp the expanded width so it doesn't overflow on phones */
+  max-width: clamp(120px, 35vw, 200px);
+  padding: 6px 8px;
+  border-width: 1px;
+  opacity: 1;
+}
+
+.bgm-slider-label {
+  color: #ffffff;
+  font-size: clamp(10px, 2vw, 13px);
+}
+
+/* ===== MOBILE-SPECIFIC OVERRIDES ===== */
+@media (max-width: 480px) {
+  .bgm-panel {
+    left: 12px;
+    bottom: 12px;
+  }
+
+  /* Slider always visible on mobile since hover doesn't exist */
+  .bgm-panel .bgm-slider-wrap {
+    max-width: clamp(80px, 30vw, 130px);
+    padding: 6px 8px;
+    border-width: 1px;
+    opacity: 1;
+  }
+
+  /* Hide the VOL label on very small screens to save space */
+  .bgm-slider-label:first-child {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .p5-label-base {
+    -webkit-text-stroke: clamp(4px, 1.2vw, 8px) rgba(0, 0, 0, 0.8);
+  }
+  .p5-label-bright {
+    -webkit-text-stroke: clamp(4px, 1.2vw, 8px) rgba(255, 255, 255, 0.9);
+  }
+}
